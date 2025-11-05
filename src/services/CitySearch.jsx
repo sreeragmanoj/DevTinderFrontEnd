@@ -4,12 +4,14 @@ import axios from "axios"
 export default function CitySearch({ onSelect }) {
     const [query, setQuery] = useState('')
     const [suggestions, setSuggestions] = useState([])
+    let timer
 
     useEffect(() => {
-        const delay = setTimeout(() => {
+      clearTimeout(timer)
+        timer = setTimeout(() => {
             if (query.length > 2) fetchCities(query)
-        }, 400)
-        return () => clearTimeout(delay)
+        }, 1000)
+        return () => clearTimeout(timer)
     }, [query])
 
     async function fetchCities (namePrefix) {

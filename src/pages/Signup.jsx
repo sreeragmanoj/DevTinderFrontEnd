@@ -93,7 +93,7 @@ const handleChange = (e) => {
             onChange={handleChange}
           />
           <input
-            type="password"
+            type="text"
             name="password"
             placeholder="Password"
             className="w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
